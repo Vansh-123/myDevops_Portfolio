@@ -1,0 +1,44 @@
+:root{--ease:cubic-bezier(.2,.72,.25,1)}
+@keyframes reveal{from{transform:translateY(8px);opacity:.65}to{transform:none;opacity:1}}
+@keyframes typing{from{width:0}to{width:6ch}}
+@keyframes packet{
+ 0%{opacity:0;transform:scale(.65);top:0}
+ 3%{opacity:1;transform:scale(1)}
+ 21%{opacity:1}
+ 25%,100%{opacity:0;top:calc(100% - 6px)}
+}
+@keyframes packet-across{
+ 0%{opacity:0;transform:scale(.65);left:0}
+ 3%{opacity:1;transform:scale(1)}
+ 21%{opacity:1}
+ 25%,100%{opacity:0;left:calc(100% - 8px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ #type{animation:typing .68s steps(6)}
+ .seen:not(#experience),.stage-head,.stage-notes,details[open] .cases,details[open]>.entry{animation:reveal .4s var(--ease) backwards}
+ .responsibilities li.seen:nth-child(even),.stage-notes{animation-delay:55ms}
+ .stages i:after,.diagram i:after{
+  opacity:0;animation:packet 4s linear infinite;box-shadow:0 0 6px var(--accent);
+ }
+ .stages i:nth-of-type(2):after,.diagram i:nth-of-type(2):after{animation-delay:1s}
+ .stages i:nth-of-type(3):after,.diagram i:nth-of-type(3):after{animation-delay:2s}
+ .stages i:nth-of-type(4):after,.diagram i:nth-of-type(4):after{animation-delay:3s}
+ .paused i:after{animation-play-state:paused}
+ .skills article,button,a,.stages span,.responsibilities span,nav a:after{transition:color .2s,border-color .2s,background-color .2s,box-shadow .25s,transform .25s var(--ease)}
+ .skills article:hover{transform:translateY(-2px);border-color:var(--accent)}
+ .stages button:hover span{transform:translateY(-2px);border-color:var(--accent)}
+ .links a:active,header button:active{transform:scale(.98)}
+ body,header,article,.panel,.job,details,.terminal,.bar{transition:background-color .22s,color .22s,border-color .22s}
+}
+@media(prefers-reduced-motion:no-preference) and (min-width:540px){
+ .stages i:after,.diagram i:after{animation-name:packet-across}
+}
+@media(prefers-reduced-motion:reduce){
+ #motion{display:none}
+ .stages i:after,.diagram i:after{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .stages i:after{animation-duration:5s}
+ .stages i:nth-of-type(5):after{animation-delay:4s}
+}
